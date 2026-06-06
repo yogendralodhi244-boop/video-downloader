@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Downloader</title>
+    <style>
+        body { font-family: sans-serif; background: #121212; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: #1e1e1e; padding: 20px; border-radius: 15px; text-align: center; width: 90%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        input { width: 100%; padding: 12px; margin: 15px 0; border-radius: 8px; border: none; box-sizing: border-box; }
+        button { background: #e1306c; color: white; padding: 12px; border: none; border-radius: 8px; width: 100%; font-weight: bold; cursor: pointer; }
+        .btn-download { display: block; background: #25d366; color: white; padding: 12px; text-decoration: none; border-radius: 8px; margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>📥 Video Downloader</h1>
+        <input type="text" id="videoUrl" placeholder="यहाँ लिंक पेस्ट करें...">
+        <button id="downloadBtn">Download</button>
+        <div id="statusMessage" style="margin-top: 15px;"></div>
+        <div id="resultArea" style="display: none; margin-top: 20px;">
+            <video id="videoPreview" controls width="100%"></video>
+            <a id="downloadLink" href="#" class="btn-download" download>वीडियो सेव करें</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            const url = document.getElementById('videoUrl').value;
+            if(!url) { alert("कृपया लिंक डालें!"); return; }
+            
+            document.getElementById('statusMessage').innerText = "प्रोसेसिंग...";
+            
+            // यहाँ आप अपनी API की लॉजिक जोड़ेंगे
+            // अभी के लिए यह यूजर को डाउनलोड बटन दिखाएगा
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('videoPreview').src = url;
+            document.getElementById('downloadLink').href = url;
+            document.getElementById('statusMessage').innerText = "डाउनलोड के लिए तैयार!";
+        });
+    </script>
+</body>
+</html>
